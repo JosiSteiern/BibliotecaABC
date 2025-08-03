@@ -48,8 +48,12 @@ public class EditoraRepository {
         return editora;
     }
 
-    public void deleteEditora(Integer id){
+    public boolean deleteEditora(Integer id){
         Editora editora = getEditora(id);
+        if (editora == null){
+            return false;
+        }
         editoras.remove(editora);
+        return false;
     }
 }

@@ -31,7 +31,7 @@ public class LivroService {
         return livroRepository.updateLivro(livro, id);
     }
 
-    public void delete(Integer id){
-        livroRepository.deleteLivro(id);
+    public boolean delete(Integer id){
+        return livroRepository.deleteLivro(id);
     }
 }

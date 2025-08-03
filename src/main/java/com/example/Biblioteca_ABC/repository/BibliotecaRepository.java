@@ -45,8 +45,12 @@ public class BibliotecaRepository {
         return biblioteca;
     }
 
-    public void deleteBiblioteca(Integer id){
+    public boolean deleteBiblioteca(Integer id){
         Biblioteca biblioteca = getBiblioteca(id);
+        if (biblioteca == null){
+            return false;
+        }
         bibliotecas.remove(biblioteca);
+        return true;
     }
 }

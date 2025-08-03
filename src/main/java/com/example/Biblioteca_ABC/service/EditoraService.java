@@ -31,7 +31,7 @@ public class EditoraService {
         return editoraRepository.updateEditora(editora, id);
     }
 
-    public void delete(Integer id){
-        editoraRepository.deleteEditora(id);
+    public boolean delete(Integer id){
+        return editoraRepository.deleteEditora(id);
     }
 }

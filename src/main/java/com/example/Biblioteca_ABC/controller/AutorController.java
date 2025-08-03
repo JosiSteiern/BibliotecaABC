@@ -70,8 +70,12 @@ public class AutorController {
         @DeleteMapping("/delete/{id}")
         public ResponseEntity<?> delete(@PathVariable Integer id){
                 try {
-                        autorService.delete(id);
+                        var result = autorService.delete(id);
+                        if(!result){
+                                return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+                        }
                         return new ResponseEntity<>(null, HttpStatus.NO_CONTENT);
+
                 } catch (Exception e){
                         return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
                 }

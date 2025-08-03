@@ -70,7 +70,10 @@ public class BibliotecaController {
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable Integer id){
         try {
-            bibliotecaService.delete(id);
+            var result = bibliotecaService.delete(id);
+            if (!result){
+                return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+            }
             return new ResponseEntity<>(null, HttpStatus.NO_CONTENT);
         } catch (Exception e){
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);

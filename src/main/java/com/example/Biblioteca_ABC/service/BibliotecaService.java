@@ -29,7 +29,7 @@ public class BibliotecaService {
         return bibliotecaRepository.updateBiblioteca(biblioteca, id);
     }
 
-    public void delete(Integer id){
-        bibliotecaRepository.deleteBiblioteca(id);
+    public boolean delete(Integer id){
+        return bibliotecaRepository.deleteBiblioteca(id);
     }
 }

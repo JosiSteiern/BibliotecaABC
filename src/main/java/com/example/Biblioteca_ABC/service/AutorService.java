@@ -30,7 +30,7 @@ public class AutorService {
         return autorRepository.updateAutor(autor, id);
     }
 
-    public void delete(Integer id){
-        autorRepository.deleteAutor(id);
+    public boolean delete(Integer id){
+        return autorRepository.deleteAutor(id);
     }
 }

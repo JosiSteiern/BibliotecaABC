@@ -54,8 +54,12 @@ public class LivroRepository {
         return livro;
     }
 
-    public void deleteLivro(Integer id){
+    public boolean deleteLivro(Integer id){
         Livro livro = getLivro(id);
+        if(livro == null){
+            return false;
+        }
         livros.remove(livro);
+        return  true;
     }
 }

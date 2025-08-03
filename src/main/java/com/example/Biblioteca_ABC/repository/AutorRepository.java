@@ -48,9 +48,13 @@ public class AutorRepository {
         return autor;
     }
 
-    public void deleteAutor(Integer id){
+    public boolean deleteAutor(Integer id){
         Autor autor = getAutor(id);
+        if(autor == null){
+            return false;
+        }
         autores.remove(autor);
+        return true;
     }
 
 }

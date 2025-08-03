@@ -70,7 +70,10 @@ public class LivroController {
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable Integer id){
         try {
-            livroService.delete(id);
+            var result = livroService.delete(id);
+            if (!result){
+                return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+            }
             return new ResponseEntity<>(null, HttpStatus.NO_CONTENT);
         } catch (Exception e){
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
